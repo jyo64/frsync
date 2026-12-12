@@ -22,7 +22,7 @@ class SurfaceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     return Container(
       padding: padding,
@@ -78,7 +78,7 @@ class SegmentedPillSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
     final resolvedActiveColor = activeColor ?? colors.accent;
 
     return Container(
@@ -133,7 +133,7 @@ class _SegmentButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     return Material(
       color: selected

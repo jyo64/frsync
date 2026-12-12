@@ -1,10 +1,10 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-/// Design tokens and theme configuration for Trsync across dark and light modes.
+/// Design tokens and theme configuration for Frsync across dark and light modes.
 @immutable
-class TrsyncColors extends ThemeExtension<TrsyncColors> {
-  const TrsyncColors({
+class FrsyncColors extends ThemeExtension<FrsyncColors> {
+  const FrsyncColors({
     required this.canvasTop,
     required this.canvasMid,
     required this.canvasBottom,
@@ -64,7 +64,7 @@ class TrsyncColors extends ThemeExtension<TrsyncColors> {
   final Color dryRunGradientStart;
   final Color dryRunGradientEnd;
 
-  static const dark = TrsyncColors(
+  static const dark = FrsyncColors(
     canvasTop: Color(0xFF090E14),
     canvasMid: Color(0xFF0D141C),
     canvasBottom: Color(0xFF070B10),
@@ -92,7 +92,7 @@ class TrsyncColors extends ThemeExtension<TrsyncColors> {
     dryRunGradientEnd: Color(0xFF38BDF8),
   );
 
-  static const light = TrsyncColors(
+  static const light = FrsyncColors(
     canvasTop: Color(0xFFF4F7FA),
     canvasMid: Color(0xFFEEF3F8),
     canvasBottom: Color(0xFFE7EEF5),
@@ -120,14 +120,14 @@ class TrsyncColors extends ThemeExtension<TrsyncColors> {
     dryRunGradientEnd: Color(0xFF2563EB),
   );
 
-  static TrsyncColors of(BuildContext context) {
+  static FrsyncColors of(BuildContext context) {
     final theme = Theme.of(context);
-    return theme.extension<TrsyncColors>() ??
+    return theme.extension<FrsyncColors>() ??
         (theme.brightness == Brightness.light ? light : dark);
   }
 
   @override
-  TrsyncColors copyWith({
+  FrsyncColors copyWith({
     Color? canvasTop,
     Color? canvasMid,
     Color? canvasBottom,
@@ -154,7 +154,7 @@ class TrsyncColors extends ThemeExtension<TrsyncColors> {
     Color? dryRunGradientStart,
     Color? dryRunGradientEnd,
   }) {
-    return TrsyncColors(
+    return FrsyncColors(
       canvasTop: canvasTop ?? this.canvasTop,
       canvasMid: canvasMid ?? this.canvasMid,
       canvasBottom: canvasBottom ?? this.canvasBottom,
@@ -184,9 +184,9 @@ class TrsyncColors extends ThemeExtension<TrsyncColors> {
   }
 
   @override
-  TrsyncColors lerp(covariant ThemeExtension<TrsyncColors>? other, double t) {
-    if (other is! TrsyncColors) return this;
-    return TrsyncColors(
+  FrsyncColors lerp(covariant ThemeExtension<FrsyncColors>? other, double t) {
+    if (other is! FrsyncColors) return this;
+    return FrsyncColors(
       canvasTop: Color.lerp(canvasTop, other.canvasTop, t)!,
       canvasMid: Color.lerp(canvasMid, other.canvasMid, t)!,
       canvasBottom: Color.lerp(canvasBottom, other.canvasBottom, t)!,
@@ -232,10 +232,10 @@ class TrsyncColors extends ThemeExtension<TrsyncColors> {
   }
 }
 
-ThemeData buildTrsyncTheme([Brightness brightness = Brightness.dark]) {
+ThemeData buildFrsyncTheme([Brightness brightness = Brightness.dark]) {
   final palette = brightness == Brightness.dark
-      ? TrsyncColors.dark
-      : TrsyncColors.light;
+      ? FrsyncColors.dark
+      : FrsyncColors.light;
 
   return ThemeData(
     useMaterial3: true,

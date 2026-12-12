@@ -46,7 +46,7 @@ class _CommandActionBarState extends State<CommandActionBar> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -330,7 +330,7 @@ class _OutputConsolePanelState extends State<OutputConsolePanel> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
     final lineCount = widget.output.isEmpty
         ? 0
         : widget.output.trimRight().split('\n').length;
@@ -466,7 +466,7 @@ class _OutputConsolePanelState extends State<OutputConsolePanel> {
     );
   }
 
-  TextSpan _highlightOutput(String text, TrsyncColors colors) {
+  TextSpan _highlightOutput(String text, FrsyncColors colors) {
     final lines = text.split('\n');
     return TextSpan(
       children: [
@@ -480,7 +480,7 @@ class _OutputConsolePanelState extends State<OutputConsolePanel> {
     );
   }
 
-  TextStyle? _lineStyle(String line, TrsyncColors colors) {
+  TextStyle? _lineStyle(String line, FrsyncColors colors) {
     if (line.startsWith('ERROR:') || line.contains('❌')) {
       return TextStyle(color: colors.coral);
     }

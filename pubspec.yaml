@@ -1,9 +1,9 @@
-name: trsync
+name: frsync
 description: "A cross-platform Flutter desktop GUI for fast, flexible rsync transfers."
 publish_to: "none"
-homepage: https://github.com/jyo64/trsync
-repository: https://github.com/jyo64/trsync
-issue_tracker: https://github.com/jyo64/trsync/issues
+homepage: https://github.com/jyo64/frsync
+repository: https://github.com/jyo64/frsync
+issue_tracker: https://github.com/jyo64/frsync/issues
 
 version: 0.0.4
 

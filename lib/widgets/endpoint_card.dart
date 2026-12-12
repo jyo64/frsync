@@ -41,7 +41,7 @@ class EndpointCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
     final badgeColor = useSsh ? colors.sky : colors.accent;
 
     return LayoutBuilder(

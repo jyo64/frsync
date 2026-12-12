@@ -14,19 +14,19 @@ import 'widgets/status_pills.dart';
 import 'widgets/transfer_options_panel.dart';
 
 void main() {
-  runApp(const TrsyncApp());
+  runApp(const FrsyncApp());
 }
 
-class TrsyncApp extends StatefulWidget {
-  const TrsyncApp({super.key, this.initialThemeMode = ThemeMode.dark});
+class FrsyncApp extends StatefulWidget {
+  const FrsyncApp({super.key, this.initialThemeMode = ThemeMode.dark});
 
   final ThemeMode initialThemeMode;
 
   @override
-  State<TrsyncApp> createState() => _TrsyncAppState();
+  State<FrsyncApp> createState() => _FrsyncAppState();
 }
 
-class _TrsyncAppState extends State<TrsyncApp> {
+class _FrsyncAppState extends State<FrsyncApp> {
   late ThemeMode _themeMode = widget.initialThemeMode;
 
   void _toggleTheme() {
@@ -44,26 +44,26 @@ class _TrsyncAppState extends State<TrsyncApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Trsync',
+      title: 'Frsync',
       debugShowCheckedModeBanner: false,
-      theme: buildTrsyncTheme(Brightness.light),
-      darkTheme: buildTrsyncTheme(Brightness.dark),
+      theme: buildFrsyncTheme(Brightness.light),
+      darkTheme: buildFrsyncTheme(Brightness.dark),
       themeMode: _themeMode,
-      home: TrsyncHome(onToggleTheme: _toggleTheme),
+      home: FrsyncHome(onToggleTheme: _toggleTheme),
     );
   }
 }
 
-class TrsyncHome extends StatefulWidget {
-  const TrsyncHome({super.key, this.onToggleTheme});
+class FrsyncHome extends StatefulWidget {
+  const FrsyncHome({super.key, this.onToggleTheme});
 
   final VoidCallback? onToggleTheme;
 
   @override
-  State<TrsyncHome> createState() => _TrsyncHomeState();
+  State<FrsyncHome> createState() => _FrsyncHomeState();
 }
 
-class _TrsyncHomeState extends State<TrsyncHome> {
+class _FrsyncHomeState extends State<FrsyncHome> {
   final sourceController = TextEditingController(text: '/home/File.txt');
   final destinationController = TextEditingController(text: '/home/');
   final sourceAliasController = TextEditingController();
@@ -472,7 +472,7 @@ class _TrsyncHomeState extends State<TrsyncHome> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -602,7 +602,7 @@ class _TrsyncHomeState extends State<TrsyncHome> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            TrsyncHeader(
+                            FrsyncHeader(
                               status: status,
                               showLinuxMemory: Platform.isLinux,
                               dirty: dirty,

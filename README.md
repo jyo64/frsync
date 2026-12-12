@@ -1,15 +1,15 @@
-# Trsync
+# Frsync
 
 <p>
   A modern, open-source desktop interface for <code>rsync</code>.
 </p>
 
 [![Flutter](https://img.shields.io/badge/built_with-Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![GitHub release](https://img.shields.io/github/v/release/jyo64/trsync)](https://github.com/jyo64/trsync/releases)
+[![GitHub release](https://img.shields.io/github/v/release/jyo64/frsync)](https://github.com/jyo64/frsync/releases)
 
-Trsync makes file synchronization approachable without hiding the power of `rsync`. It builds native commands, runs transfers in the background, streams their output, and presents useful transfer progress in a clean desktop interface.
+Frsync makes file synchronization approachable without hiding the power of `rsync`. It builds native commands, runs transfers in the background, streams their output, and presents useful transfer progress in a clean desktop interface.
 
-![Trsync app screenshot](assets/SS.png)
+![Frsync app screenshot](assets/SS.png)
 
 ## Features
 
@@ -24,14 +24,14 @@ Trsync makes file synchronization approachable without hiding the power of `rsyn
 
 ## Downloads
 
-Download the latest Linux packages from the [GitHub Releases page](https://github.com/jyo64/trsync/releases).
+Download the latest Linux packages from the [GitHub Releases page](https://github.com/jyo64/frsync/releases).
 
 Each release includes builds for both x86_64 and ARM64 (aarch64).
 
 ### Debian / Ubuntu
 
 ```bash
-sudo apt install ./trsync_<version>_amd64.deb
+sudo apt install ./frsync_<version>_amd64.deb
 ```
 
 Use the `_arm64.deb` package on ARM64.
@@ -39,7 +39,7 @@ Use the `_arm64.deb` package on ARM64.
 ### Fedora / RPM-based distributions
 
 ```bash
-sudo dnf install ./trsync-<version>-1.x86_64.rpm
+sudo dnf install ./frsync-<version>-1.x86_64.rpm
 ```
 
 Use the `aarch64.rpm` package on ARM64.
@@ -47,8 +47,8 @@ Use the `aarch64.rpm` package on ARM64.
 ### AppImage
 
 ```bash
-chmod +x trsync-<version>-<arch>.AppImage
-./trsync-<version>-<arch>.AppImage
+chmod +x frsync-<version>-<arch>.AppImage
+./frsync-<version>-<arch>.AppImage
 ```
 
 ## Requirements
@@ -65,8 +65,8 @@ The `.deb` and `.rpm` packages declare `rsync` and GTK 3 dependencies. Install t
 3. Install packages and start the desktop app.
 
 ```bash
-git clone https://github.com/jyo64/trsync.git
-cd trsync
+git clone https://github.com/jyo64/frsync.git
+cd frsync
 flutter pub get
 flutter run
 ```

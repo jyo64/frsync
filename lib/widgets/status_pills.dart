@@ -7,8 +7,8 @@ import '../theme.dart';
 enum TransferStatus { ready, running, succeeded, failed }
 
 /// Top application header with branding, Linux memory telemetry, live status, and theme toggle.
-class TrsyncHeader extends StatelessWidget {
-  const TrsyncHeader({
+class FrsyncHeader extends StatelessWidget {
+  const FrsyncHeader({
     super.key,
     required this.status,
     required this.showLinuxMemory,
@@ -29,7 +29,7 @@ class TrsyncHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     final brand = Row(
       mainAxisSize: MainAxisSize.min,
@@ -68,7 +68,7 @@ class TrsyncHeader extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    'Trsync',
+                    'Frsync',
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
@@ -208,7 +208,7 @@ class _ThemeToggleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
     final tooltip = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
     return Tooltip(
@@ -270,7 +270,7 @@ class _TelemetryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -315,7 +315,7 @@ class _StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     final (label, color, icon) = switch (status) {
       TransferStatus.ready => (

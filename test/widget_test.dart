@@ -5,18 +5,18 @@ import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:trsync/main.dart';
-import 'package:trsync/models/rsync_config.dart';
-import 'package:trsync/theme.dart';
+import 'package:frsync/main.dart';
+import 'package:frsync/models/rsync_config.dart';
+import 'package:frsync/theme.dart';
 
 void main() {
-  testWidgets('Trsync app renders its main controls', (tester) async {
+  testWidgets('Frsync app renders its main controls', (tester) async {
     await tester.binding.setSurfaceSize(const Size(1280, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const TrsyncApp());
+    await tester.pumpWidget(const FrsyncApp());
 
-    expect(find.text('Trsync'), findsOneWidget);
+    expect(find.text('Frsync'), findsOneWidget);
     expect(find.text('Source Path'), findsOneWidget);
     expect(find.text('Destination Path'), findsOneWidget);
     expect(find.text('Run rsync'), findsOneWidget);
@@ -34,7 +34,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1280, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const TrsyncApp());
+    await tester.pumpWidget(const FrsyncApp());
 
     await tester.tap(find.text('SSH').first);
     await tester.pumpAndSettle();
@@ -55,7 +55,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1280, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const TrsyncApp());
+    await tester.pumpWidget(const FrsyncApp());
 
     await tester.tap(find.text('Mirror'));
     await tester.pumpAndSettle();
@@ -86,7 +86,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1280, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const TrsyncApp());
+    await tester.pumpWidget(const FrsyncApp());
 
     await tester.tap(find.byTooltip('Swap source and destination'));
     await tester.pumpAndSettle();
@@ -98,13 +98,13 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(420, 820));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const TrsyncApp());
+    await tester.pumpWidget(const FrsyncApp());
     await tester.tap(find.text('SSH').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Direct').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Trsync'), findsOneWidget);
+    expect(find.text('Frsync'), findsOneWidget);
     expect(find.text('Username'), findsOneWidget);
   });
 
@@ -114,12 +114,12 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1280, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const TrsyncApp());
+    await tester.pumpWidget(const FrsyncApp());
 
-    BuildContext homeContext() => tester.element(find.byType(TrsyncHome));
+    BuildContext homeContext() => tester.element(find.byType(FrsyncHome));
 
     expect(Theme.of(homeContext()).brightness, Brightness.dark);
-    expect(TrsyncColors.of(homeContext()).surface, TrsyncColors.dark.surface);
+    expect(FrsyncColors.of(homeContext()).surface, FrsyncColors.dark.surface);
     expect(find.byTooltip('Switch to light mode'), findsOneWidget);
     expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
 
@@ -127,7 +127,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(Theme.of(homeContext()).brightness, Brightness.light);
-    expect(TrsyncColors.of(homeContext()).surface, TrsyncColors.light.surface);
+    expect(FrsyncColors.of(homeContext()).surface, FrsyncColors.light.surface);
     expect(find.byTooltip('Switch to dark mode'), findsOneWidget);
     expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
 
@@ -135,7 +135,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(Theme.of(homeContext()).brightness, Brightness.dark);
-    expect(TrsyncColors.of(homeContext()).surface, TrsyncColors.dark.surface);
+    expect(FrsyncColors.of(homeContext()).surface, FrsyncColors.dark.surface);
   });
 
   testWidgets(
@@ -145,10 +145,10 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
       await tester.pumpWidget(
-        const TrsyncApp(initialThemeMode: ThemeMode.light),
+        const FrsyncApp(initialThemeMode: ThemeMode.light),
       );
 
-      final context = tester.element(find.byType(TrsyncHome));
+      final context = tester.element(find.byType(FrsyncHome));
       expect(Theme.of(context).brightness, Brightness.light);
 
       await tester.tap(find.text('SSH').first);
@@ -176,7 +176,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1600, 600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(const TrsyncApp());
+    await tester.pumpWidget(const FrsyncApp());
     await tester.pumpAndSettle();
 
     final scrollViewFinder = find.byType(SingleChildScrollView).first;

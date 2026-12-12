@@ -62,56 +62,56 @@ jobs:
           set -euo pipefail
           VERSION="${VERSION#v}"
           BUNDLE="build/linux/${FLUTTER_ARCH}/release/bundle"
-          test -x "$BUNDLE/trsync"
+          test -x "$BUNDLE/frsync"
 
           STAGING="$(mktemp -d)"
-          install -d "$STAGING/usr/bin" "$STAGING/usr/lib/trsync" \
+          install -d "$STAGING/usr/bin" "$STAGING/usr/lib/frsync" \
             "$STAGING/usr/share/applications" "$STAGING/usr/share/pixmaps"
-          cp -a "$BUNDLE/." "$STAGING/usr/lib/trsync/"
-          cat > "$STAGING/usr/bin/trsync" <<'EOF'
+          cp -a "$BUNDLE/." "$STAGING/usr/lib/frsync/"
+          cat > "$STAGING/usr/bin/frsync" <<'EOF'
           #!/bin/sh
           APP_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-          exec "$APP_DIR/../lib/trsync/trsync" "$@"
+          exec "$APP_DIR/../lib/frsync/frsync" "$@"
           EOF
-          chmod 755 "$STAGING/usr/bin/trsync"
-          install -m 644 assets/icon.png "$STAGING/usr/share/pixmaps/trsync.png"
-          cat > "$STAGING/usr/share/applications/trsync.desktop" <<'EOF'
+          chmod 755 "$STAGING/usr/bin/frsync"
+          install -m 644 assets/icon.png "$STAGING/usr/share/pixmaps/frsync.png"
+          cat > "$STAGING/usr/share/applications/frsync.desktop" <<'EOF'
           [Desktop Entry]
           Type=Application
-          Name=trsync
+          Name=frsync
           Comment=Graphical interface for rsync
-          Exec=trsync
-          Icon=trsync
+          Exec=frsync
+          Icon=frsync
           Terminal=false
           Categories=Utility;FileTools;
           EOF
 
-          fpm -s dir -t deb -n trsync -v "$VERSION" -a "$DEB_ARCH" \
+          fpm -s dir -t deb -n frsync -v "$VERSION" -a "$DEB_ARCH" \
             --description "A Flutter GUI for rsync" \
             --depends rsync --depends libgtk-3-0 \
-            -C "$STAGING" usr/bin/trsync usr/lib/trsync \
-            usr/share/applications/trsync.desktop usr/share/pixmaps/trsync.png
-          fpm -s dir -t rpm -n trsync -v "$VERSION" -a "$RPM_ARCH" \
+            -C "$STAGING" usr/bin/frsync usr/lib/frsync \
+            usr/share/applications/frsync.desktop usr/share/pixmaps/frsync.png
+          fpm -s dir -t rpm -n frsync -v "$VERSION" -a "$RPM_ARCH" \
             --description "A Flutter GUI for rsync" \
             --depends rsync --depends gtk3 \
-            -C "$STAGING" usr/bin/trsync usr/lib/trsync \
-            usr/share/applications/trsync.desktop usr/share/pixmaps/trsync.png
+            -C "$STAGING" usr/bin/frsync usr/lib/frsync \
+            usr/share/applications/frsync.desktop usr/share/pixmaps/frsync.png
 
           APPDIR="$(mktemp -d)"
-          install -d "$APPDIR/usr/bin" "$APPDIR/usr/lib/trsync" \
+          install -d "$APPDIR/usr/bin" "$APPDIR/usr/lib/frsync" \
             "$APPDIR/usr/share/applications" "$APPDIR/usr/share/icons/hicolor/512x512/apps"
-          cp -a "$BUNDLE/." "$APPDIR/usr/lib/trsync/"
-          cp "$STAGING/usr/bin/trsync" "$APPDIR/usr/bin/trsync"
-          cp "$STAGING/usr/share/applications/trsync.desktop" "$APPDIR/usr/share/applications/"
-          cp "$STAGING/usr/share/pixmaps/trsync.png" \
-            "$APPDIR/usr/share/icons/hicolor/512x512/apps/trsync.png"
-          ln -s usr/share/applications/trsync.desktop "$APPDIR/trsync.desktop"
-          ln -s usr/share/icons/hicolor/512x512/apps/trsync.png "$APPDIR/trsync.png"
-          ln -s usr/share/icons/hicolor/512x512/apps/trsync.png "$APPDIR/.DirIcon"
+          cp -a "$BUNDLE/." "$APPDIR/usr/lib/frsync/"
+          cp "$STAGING/usr/bin/frsync" "$APPDIR/usr/bin/frsync"
+          cp "$STAGING/usr/share/applications/frsync.desktop" "$APPDIR/usr/share/applications/"
+          cp "$STAGING/usr/share/pixmaps/frsync.png" \
+            "$APPDIR/usr/share/icons/hicolor/512x512/apps/frsync.png"
+          ln -s usr/share/applications/frsync.desktop "$APPDIR/frsync.desktop"
+          ln -s usr/share/icons/hicolor/512x512/apps/frsync.png "$APPDIR/frsync.png"
+          ln -s usr/share/icons/hicolor/512x512/apps/frsync.png "$APPDIR/.DirIcon"
           cat > "$APPDIR/AppRun" <<'EOF'
           #!/bin/sh
           APPDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-          exec "$APPDIR/usr/bin/trsync" "$@"
+          exec "$APPDIR/usr/bin/frsync" "$@"
           EOF
           chmod +x "$APPDIR/AppRun"
 
@@ -121,7 +121,7 @@ jobs:
             -o "$TOOL"
           chmod +x "$TOOL"
           APPIMAGE_EXTRACT_AND_RUN=1 "./$TOOL" "$APPDIR" \
-            "trsync-${VERSION}-${APPIMAGE_ARCH}.AppImage"
+            "frsync-${VERSION}-${APPIMAGE_ARCH}.AppImage"
 
           mkdir -p release
           mv ./*.deb ./*.rpm ./*.AppImage release/
@@ -148,7 +148,7 @@ jobs:
       - name: Publish release assets
         uses: softprops/action-gh-release@v2
         with:
-          name: trsync ${{ github.ref_name }}
+          name: frsync ${{ github.ref_name }}
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: release-assets/*

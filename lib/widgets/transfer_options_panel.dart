@@ -26,7 +26,7 @@ class TransferOptionsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     return SurfaceCard(
       padding: const EdgeInsets.all(18),
@@ -157,7 +157,7 @@ class _PresetChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
 
     return Tooltip(
       message: tooltip,
@@ -194,7 +194,7 @@ class _OptionTile extends StatelessWidget {
   final RsyncOptionDescriptor descriptor;
   final bool enabled;
 
-  Color _toneColor(TrsyncColors colors) {
+  Color _toneColor(FrsyncColors colors) {
     return switch (descriptor.tone) {
       RsyncOptionTone.standard => colors.accent,
       RsyncOptionTone.info => colors.sky,
@@ -204,7 +204,7 @@ class _OptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = TrsyncColors.of(context);
+    final colors = FrsyncColors.of(context);
     final selected = descriptor.value;
     final activeColor = _toneColor(colors);
 
