@@ -80,7 +80,7 @@ jobs:
           exec "$APP_DIR/../lib/trsync/trsync" "$@"
           EOF
           chmod 755 "$STAGING/usr/bin/trsync"
-          install -m 644 legacy/src-tauri/icons/icon.png "$STAGING/usr/share/pixmaps/trsync.png"
+          install -m 644 assets/icon.png "$STAGING/usr/share/pixmaps/trsync.png"
           cat > "$STAGING/usr/share/applications/trsync.desktop" <<'EOF'
           [Desktop Entry]
           Type=Application
@@ -111,6 +111,9 @@ jobs:
           cp "$STAGING/usr/share/applications/trsync.desktop" "$APPDIR/usr/share/applications/"
           cp "$STAGING/usr/share/pixmaps/trsync.png" \
             "$APPDIR/usr/share/icons/hicolor/512x512/apps/trsync.png"
+          ln -s usr/share/applications/trsync.desktop "$APPDIR/trsync.desktop"
+          ln -s usr/share/icons/hicolor/512x512/apps/trsync.png "$APPDIR/trsync.png"
+          ln -s usr/share/icons/hicolor/512x512/apps/trsync.png "$APPDIR/.DirIcon"
           cat > "$APPDIR/AppRun" <<'EOF'
           #!/bin/sh
           APPDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
