@@ -15,18 +15,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: ubuntu-24.04
+          - runner: ubuntu-latest
             arch: x86_64
             flutter_arch: x64
             deb_arch: amd64
             rpm_arch: x86_64
             appimage_arch: x86_64
-          - runner: ubuntu-24.04-arm
-            arch: aarch64
-            flutter_arch: arm64
-            deb_arch: arm64
-            rpm_arch: aarch64
-            appimage_arch: aarch64
     runs-on: ${{ matrix.runner }}
 
     steps:
